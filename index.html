@@ -94,5 +94,20 @@
     </div>
     <div class="wrap copyright">© 2026 ZM Platforms LLC. All rights reserved. <span>Relaunch in progress.</span></div>
   </footer>
+  <script>
+    // When the video finishes, return the player to its starting state so the cover image shows again.
+    // load() with preload="none" resets without downloading anything until the visitor presses play.
+    (function () {
+      var video = document.querySelector(".video-shell video");
+      if (!video) return;
+      video.addEventListener("ended", function () {
+        try {
+          if (document.fullscreenElement === video && document.exitFullscreen) document.exitFullscreen();
+          else if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
+        } catch (e) {}
+        video.load();
+      });
+    })();
+  </script>
 </body>
 </html>
