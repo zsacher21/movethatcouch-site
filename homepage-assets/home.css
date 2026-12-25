@@ -410,7 +410,7 @@ dd:not(:last-child) {
 }
 .links {
   display: grid;
-  grid-template-columns: auto repeat(4, auto);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   justify-content: space-between;
   gap: 2rem;
   align-items: start;
@@ -444,12 +444,6 @@ dd:not(:last-child) {
   }
   .phone {
     width: 62%;
-  }
-  .links {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .links .brand {
-    grid-column: 1/-1;
   }
 }
 @media (max-width: 59rem) {
@@ -589,7 +583,6 @@ dd:not(:last-child) {
     margin-top: 1.7rem;
   }
   .links {
-    grid-template-columns: repeat(2, 1fr);
     gap: 2rem 1rem;
   }
   .links .brand {
@@ -619,9 +612,6 @@ dd:not(:last-child) {
   .open {
     padding: 0.6rem 0.55rem;
   }
-  .links {
-    grid-template-columns: 1fr;
-  }
   .downloads {
     gap: 1rem 0.8rem;
   }
@@ -630,9 +620,6 @@ dd:not(:last-child) {
 .links .brand {
   font-size: min(1.17rem, 4.25vw);
   flex-shrink: 0;
-}
-.links {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
 .links .brand {
   grid-column: 1/-1;
@@ -648,16 +635,18 @@ ol > * {
 }
 @media (min-width: 73rem) {
   .links {
-    grid-template-columns: auto repeat(4, minmax(0, 1fr));
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
   }
   .links .brand {
     grid-column: auto;
   }
 }
-@media (max-width: 46rem) {
+@media (max-width: 38rem) {
   .links {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    grid-template-columns: 1fr;
   }
+}
+@media (max-width: 46rem) {
   .bar .brand {
     font-size: min(0.93rem, 3.8vw);
   }
